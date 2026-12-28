@@ -1,4 +1,6 @@
-# Olympiad Prep Platform
+# olympath
+
+Olympiad Prep Platform.
 
 | Folder | Contents |
 |---|---|
