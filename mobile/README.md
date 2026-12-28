@@ -1,4 +1,4 @@
-# Olympiad Prep app (stories FE-1 to FE-3)
+# Olympiad Prep app (stories FE-1 to FE-4)
 
 Needs Node 22 and an Android emulator or phone.
 
@@ -23,5 +23,8 @@ Restarting the mock ends all sessions, which is a quick way to test expiry.
 | `POST /auth/login` `{username, password}` | `{token, user: {id, name, grade}}` | 401, 429 |
 | `GET /auth/me` | `{id, name, grade}` | 401 |
 | `POST /auth/logout` | 204 | |
+| `GET /topics` | `[{id, name, description, available}]` | 401 |
+
+These endpoints are proposals until the backend team confirms them.
 
 Signed-in screens should call the API through `useAuth().authRequest`.

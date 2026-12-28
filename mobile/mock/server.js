@@ -3,6 +3,13 @@ const http = require('node:http');
 
 const user = { id: 'u1', name: 'Riya', grade: 6 };
 const sessions = new Set();
+const topics = [
+  ['number-theory', 'Number Theory', 'Factors, multiples, remainders', true],
+  ['algebra', 'Algebra', 'Patterns and unknowns', true],
+  ['combinatorics', 'Combinatorics', 'Smart ways to count', true],
+  ['geometry', 'Geometry', 'Shapes and angles', false],
+  ['logic', 'Logic', 'Reasoning puzzles', false],
+].map(([id, name, description, available]) => ({ id, name, description, available }));
 
 http
   .createServer((req, res) => {
@@ -30,6 +37,7 @@ http
         sessions.delete(token);
         return send(204);
       }
+      if (req.url === '/topics') return send(200, topics);
       send(404);
     });
   })
